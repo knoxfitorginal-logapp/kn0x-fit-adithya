@@ -45,7 +45,7 @@
 .bg-slate-950\/85{background-color:#020617d9}
 .bg-slate-950\/90{background-color:#020617e5}
 .bg-transparent{background:transparent}
-.bg-white\/20{background-color:#fff}
+.bg-white\/20{background-color:rgba(255,255,255,.2)}
 .block{display:block}
 .border{border:1px solid currentColor}
 .border-2{border:2px solid currentColor}
@@ -559,6 +559,16 @@ button,a,select,summary,input[type=checkbox]{min-height:40px}input[type=checkbox
 .tablewrap,.table-wrap{-webkit-overflow-scrolling:touch}th,td{white-space:nowrap}.portion{min-height:36px}.text-slate-500{color:#94a3b8}
 @media(max-width:640px){.nutrient-badges{grid-template-columns:repeat(3,1fr)}.grid-cols-2.lg\:grid-cols-4{grid-template-columns:1fr 1fr}h2{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style><style>
+.done{min-height:0!important;width:30px;height:30px;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;position:relative;font-size:15px;font-weight:900;line-height:1;transition:transform .15s,background .2s}
+.done:after{content:"";position:absolute;inset:-8px}.done:active{transform:scale(.85)}.done[aria-pressed=true]{box-shadow:0 0 0 4px rgba(52,211,153,.2)}
+.meal-card-done{border-color:#059669!important;background:linear-gradient(135deg,rgba(6,78,59,.35),#0f172a)!important}
+article[id^=meal-]{transition:transform .2s,border-color .2s;animation:rise .4s ease both}article[id^=meal-]:hover{transform:translateY(-2px);border-color:#7f1d1d}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.today{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;border:1px solid #334155;background:linear-gradient(90deg,#450a0a,#0f172a)}
+.today .bar{flex:1;height:10px;border-radius:9px;background:#1e293b;overflow:hidden}.today .bar i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#34d399);border-radius:9px;transition:width .5s}
+.today b{font-size:12px}.today span.e{font-size:26px}
+.portion:hover,.carbbar button:hover{border-color:#f87171}.nutrient-badges div{transition:transform .2s}.nutrient-badges div:hover{transform:scale(1.06)}
 </style></head>
 <body class="text-slate-100 antialiased selection:bg-red-900 selection:text-red-100 min-h-screen flex flex-col pb-20 lg:pb-0 bg-slate-950">
 
@@ -760,14 +770,7 @@ button,a,select,summary,input[type=checkbox]{min-height:40px}input[type=checkbox
                                 <p class="text-lg font-black text-white"> 1,848 <span class="text-[10px] font-normal text-slate-400"> kcal </span></p>
                             </div>
                         </div>
-                        <div class="bg-gradient-to-br from-red-600 to-red-700 text-white p-4 rounded-2xl shadow-md border border-red-800 flex items-center gap-3">
-                            <div class="bg-white/20 w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-bold"><i class="fa-solid fa-arrow-trend-up"></i></div>
-                            <div>
-                                <p class="text-[9px] text-red-100 uppercase font-black tracking-wider"> Month 1 target </p>
-                                <p class="text-xs font-black"> ~2,000 kcal/day </p>
-                            </div>
-                        </div>
-                    </div>
+                        <div class="col-span-2 lg:col-span-1 bg-gradient-to-br from-red-600 to-red-700 text-white p-4 rounded-2xl shadow-md border border-red-800 flex items-center gap-3" style="min-height:0" role="group" aria-label="Month 1 target 2,000 kilocalories per day"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true" style="flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))"><circle cx="32" cy="32" r="30" fill="#fff"/><circle cx="32" cy="32" r="23" fill="#dc2626"/><circle cx="32" cy="32" r="16" fill="#fff"/><circle cx="32" cy="32" r="9" fill="#dc2626"/><circle cx="32" cy="32" r="3.5" fill="#fff"/><path d="M32 32 54 10" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/><path d="m50 6 8 0-2 8z" fill="#0f172a"/></svg><div><p class="text-[9px] text-red-100 uppercase font-black tracking-wider">🎯 Month 1 target</p><p class="text-xl font-black leading-tight">2,000 <span class="text-xs font-bold">kcal/day</span></p><p class="text-[10px] text-red-100">88–110 g protein · +0.14–0.28 kg/week</p></div></div></div>
 
                     <div class="p-4 rounded-2xl bg-amber-950/40 border border-amber-800/80 flex items-start gap-3">
                         <i class="fa-solid fa-triangle-exclamation text-amber-400 text-lg mt-0.5"></i>
@@ -1020,7 +1023,7 @@ function table(open=false){
 
 function renderWeek(){
  const title=data.titles[week];
- mainContent.innerHTML=`<div class="w-full space-y-6"><section class="${panel}"><span class="eyebrow">Month 1 · Week ${pad(week)}</span><div class="flex flex-wrap justify-between items-center gap-3 mt-2"><h2 class="text-2xl font-black">${esc(title)}</h2><button data-pdf class="${redButton}">Download PDF</button></div><p class="text-xs text-slate-300 mt-2">Repeat this menu throughout the week. Choose one option per meal. Ingredient weights are for one person.</p></section><div class="bg-slate-900 p-3 rounded-2xl border border-slate-800 flex items-center gap-3"><input id="input-search-meals" type="search" aria-label="Search selected dishes and ingredients" placeholder="Search dishes or ingredients…" class="flex-1 bg-transparent text-sm text-slate-100"><button id="btn-clear-search" class="text-xs text-slate-400">Clear</button></div><p id="no-matches" hidden>No matching dishes in the selected menu.</p>${times.map((_,m)=>mealCard(m)).join('')}${table()}</div>`;
+ mainContent.innerHTML=`<div class="w-full space-y-6"><section class="${panel}"><span class="eyebrow">Month 1 · Week ${pad(week)}</span><div class="flex flex-wrap justify-between items-center gap-3 mt-2"><h2 class="text-2xl font-black">${esc(title)}</h2><button data-pdf class="${redButton}">Download PDF</button></div><p class="text-xs text-slate-300 mt-2">Repeat this menu throughout the week. Choose one option per meal. Ingredient weights are for one person.</p></section>${(()=>{const c=mealTimes.filter((_,i)=>eaten(i)).length,msg=['Start your day strong — tick off breakfast!','Great start, keep going!','Halfway there 💪','One meal to go!','All 4 meals done — you smashed today! 🏆'][c];return `<div class="today" role="status" aria-live="polite"><span class="e" aria-hidden="true">${['🌅','🔥','💪','⚡','🏆'][c]}</span><div style="flex:1"><b class="text-white">${c} / 4 meals today</b><div class="text-xs text-slate-300">${msg}</div><div class="bar mt-2" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="${c}"><i style="width:${c*25}%"></i></div></div></div>`})()}<div class="bg-slate-900 p-3 rounded-2xl border border-slate-800 flex items-center gap-3"><input id="input-search-meals" type="search" aria-label="Search selected dishes and ingredients" placeholder="Search dishes or ingredients…" class="flex-1 bg-transparent text-sm text-slate-100"><button id="btn-clear-search" class="text-xs text-slate-400">Clear</button></div><p id="no-matches" hidden>No matching dishes in the selected menu.</p>${times.map((_,m)=>mealCard(m)).join('')}${table()}</div>`;
  get('input-search-meals').value=query;applyFilter();updateHUD();
 }
 function notesPage(){return `<div class="${panel} mb-4"><h1>Plan notes</h1></div><section class="guide ${panel}"><span class="overline">Kitchen guide</span><h2>Weigh portions before cooking</h2><p>Weigh grains, pulses, flour and flakes dry. Weigh meat and fish raw and boneless, eggs without the shell, produce trimmed, bread as sold and dairy as served. The oil and salt listed cover the whole meal.</p><p>For a batch, multiply every ingredient by the serving count, weigh the cooked batch and divide evenly. Chill cooked food promptly and refrigerate within two hours. Keep packed meals chilled.</p></section>
